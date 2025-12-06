@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Query Documents - Question Answering System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1><i class="bi bi-search"></i> Query Documents</h1>
+        <p class="text-muted">Ask questions and find relevant information</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Enter Your Query</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('enduser_query') }}" novalidate>
+                    <div class="mb-3">
+                        <label for="query" class="form-label">
+                            <i class="bi bi-question-circle"></i> Your Question
+                        </label>
+                        <textarea class="form-control" id="query" name="query" rows="3" required 
+                                  placeholder="Enter your question here...">{{ query if query else '' }}</textarea>
+                        <div class="invalid-feedback">
+                            Please enter a query.
+                        </div>
+                        <small class="form-text text-muted">Ask questions in natural language. The system will find the most relevant document chunks.</small>
+                    </div>
+                    
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="use_ai" name="use_ai" 
+                               {% if request.form.get('use_ai') == 'on' %}checked{% endif %}>
+                        <label class="form-check-label" for="use_ai">
+                            <i class="bi bi-robot"></i> Generate AI-enhanced answer
+                        </label>
+                        <small class="form-text text-muted d-block">Enable this to get a comprehensive AI-generated answer based on the retrieved context.</small>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="bi bi-search"></i> Search
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        {% if results %}
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-list-ul"></i> Search Results ({{ results|length }} found)
+                </h5>
+            </div>
+            <div class="card-body">
+                {% for result in results %}
+                <div class="query-result">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <span class="rank-badge">Rank #{{ result.rank }}</span>
+                            <span class="score-badge ms-2">Score: {{ "%.3f"|format(result.score) }}</span>
+                            <span class="badge bg-secondary ms-2">Doc ID: {{ result.doc_id }}</span>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <p class="mb-0">{{ result.chunk }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        {% if ai_answer %}
+        <div class="ai-answer mt-4">
+            <h5>
+                <i class="bi bi-robot"></i> AI-Enhanced Answer
+            </h5>
+            <p class="mb-0">{{ ai_answer }}</p>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-lightbulb"></i> Tips</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <i class="bi bi-check-circle text-success"></i> 
+                        Ask specific questions for better results
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-check-circle text-success"></i> 
+                        Use keywords related to your topic
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-check-circle text-success"></i> 
+                        Enable AI enhancement for comprehensive answers
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-check-circle text-success"></i> 
+                        Check query history to review past searches
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-clock-history"></i> Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <a href="{{ url_for('enduser_history') }}" class="btn btn-outline-primary w-100 mb-2">
+                    <i class="bi bi-clock-history"></i> View Query History
+                </a>
+                <a href="{{ url_for('enduser_dashboard') }}" class="btn btn-outline-secondary w-100">
+                    <i class="bi bi-house"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

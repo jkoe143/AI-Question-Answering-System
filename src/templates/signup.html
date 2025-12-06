@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up - Question Answering System{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <h2 class="text-center">
+        <i class="bi bi-person-plus"></i> Create Account
+    </h2>
+    <p class="text-center text-muted mb-4">Register for a new account</p>
+    
+    <form method="POST" action="{{ url_for('signup_route') }}" novalidate>
+        <div class="mb-3">
+            <label for="username" class="form-label">
+                <i class="bi bi-person"></i> Username
+            </label>
+            <input type="text" class="form-control" id="username" name="username" required autofocus>
+            <div class="invalid-feedback">
+                Please enter a username.
+            </div>
+        </div>
+        
+        <div class="mb-3">
+            <label for="email" class="form-label">
+                <i class="bi bi-envelope"></i> Email
+            </label>
+            <input type="email" class="form-control" id="email" name="email" required>
+            <div class="invalid-feedback">
+                Please enter a valid email address.
+            </div>
+        </div>
+        
+        <div class="mb-3">
+            <label for="password" class="form-label">
+                <i class="bi bi-lock"></i> Password
+            </label>
+            <input type="password" class="form-control" id="password" name="password" required minlength="4">
+            <div class="invalid-feedback">
+                Password must be at least 4 characters.
+            </div>
+        </div>
+        
+        <div class="mb-3">
+            <label for="role" class="form-label">
+                <i class="bi bi-person-badge"></i> Role
+            </label>
+            <select class="form-select" id="role" name="role" required>
+                <option value="">Select a role...</option>
+                <option value="Admin">Admin - Manage users</option>
+                <option value="Curator">Curator - Manage documents</option>
+                <option value="EndUser">EndUser - Query documents</option>
+            </select>
+            <div class="invalid-feedback">
+                Please select a role.
+            </div>
+        </div>
+        
+        <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary btn-lg">
+                <i class="bi bi-person-plus"></i> Create Account
+            </button>
+        </div>
+    </form>
+    
+    <hr class="my-4">
+    
+    <div class="text-center">
+        <p class="mb-0">Already have an account?</p>
+        <a href="{{ url_for('login_route') }}" class="btn btn-outline-primary">
+            <i class="bi bi-box-arrow-in-right"></i> Login
+        </a>
+    </div>
+</div>
+{% endblock %}
+

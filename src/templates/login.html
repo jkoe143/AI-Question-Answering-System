@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Question Answering System{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <h2 class="text-center">
+        <i class="bi bi-box-arrow-in-right"></i> Login
+    </h2>
+    <p class="text-center text-muted mb-4">Sign in to your account</p>
+    
+    <form method="POST" action="{{ url_for('login_route') }}" novalidate>
+        <div class="mb-3">
+            <label for="username" class="form-label">
+                <i class="bi bi-person"></i> Username
+            </label>
+            <input type="text" class="form-control" id="username" name="username" required autofocus>
+            <div class="invalid-feedback">
+                Please enter your username.
+            </div>
+        </div>
+        
+        <div class="mb-3">
+            <label for="password" class="form-label">
+                <i class="bi bi-lock"></i> Password
+            </label>
+            <input type="password" class="form-control" id="password" name="password" required>
+            <div class="invalid-feedback">
+                Please enter your password.
+            </div>
+        </div>
+        
+        <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary btn-lg">
+                <i class="bi bi-box-arrow-in-right"></i> Login
+            </button>
+        </div>
+    </form>
+    
+    <hr class="my-4">
+    
+    <div class="text-center">
+        <p class="mb-0">Don't have an account?</p>
+        <a href="{{ url_for('signup_route') }}" class="btn btn-outline-primary">
+            <i class="bi bi-person-plus"></i> Sign Up
+        </a>
+    </div>
+</div>
+{% endblock %}
+

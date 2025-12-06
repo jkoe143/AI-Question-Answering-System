@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Curator Dashboard - Question Answering System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1><i class="bi bi-speedometer2"></i> Curator Dashboard</h1>
+        <p class="text-muted">Manage documents in the system</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h2 class="text-primary">{{ documents|length }}</h2>
+                <p class="card-text">My Documents</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <a href="{{ url_for('curator_upload') }}" class="btn btn-success btn-lg">
+                    <i class="bi bi-upload"></i> Upload Document
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <a href="{{ url_for('curator_documents') }}" class="btn btn-primary btn-lg">
+                    <i class="bi bi-file-text"></i> View All Documents
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-file-text"></i> Recent Documents</h5>
+    </div>
+    <div class="card-body">
+        {% if documents %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Added By</th>
+                        <th>Date Added</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for doc in documents[:5] %}
+                    <tr>
+                        <td>{{ doc[0] }}</td>
+                        <td><strong>{{ doc[1] }}</strong></td>
+                        <td>{{ doc[2] }}</td>
+                        <td>{{ doc[3].strftime('%Y-%m-%d %H:%M') if doc[3] else 'N/A' }}</td>
+                        <td>
+                            <a href="{{ url_for('curator_documents') }}" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye"></i> View
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% if documents|length > 5 %}
+        <div class="text-center mt-3">
+            <a href="{{ url_for('curator_documents') }}" class="btn btn-outline-primary">
+                View All Documents ({{ documents|length }} total)
+            </a>
+        </div>
+        {% endif %}
+        {% else %}
+        <div class="empty-state">
+            <i class="bi bi-file-text"></i>
+            <p>You haven't uploaded any documents yet.</p>
+            <a href="{{ url_for('curator_upload') }}" class="btn btn-primary">
+                <i class="bi bi-upload"></i> Upload Your First Document
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,3 @@
+Given 1. user's question 2. a context composed of text chunks
+Task: Based off the following context, provide a coherent and informative response to the user’s question, grounded in the factual content 
+NOTE: Ensure your provided answer uses information ONLY from the provided context

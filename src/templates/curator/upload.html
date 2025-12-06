@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Document - Question Answering System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1><i class="bi bi-upload"></i> Upload Document</h1>
+        <p class="text-muted">Add a new document to the system</p>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Document Information</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('curator_upload') }}" enctype="multipart/form-data" novalidate>
+                    <div class="mb-3">
+                        <label for="title" class="form-label">
+                            <i class="bi bi-file-text"></i> Document Title
+                        </label>
+                        <input type="text" class="form-control" id="title" name="title" required autofocus>
+                        <div class="invalid-feedback">
+                            Please enter a document title.
+                        </div>
+                        <small class="form-text text-muted">Enter a descriptive title for your document.</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="file" class="form-label">
+                            <i class="bi bi-file-earmark"></i> Document File
+                        </label>
+                        <input type="file" class="form-control" id="file" name="file" accept=".txt" required>
+                        <div class="invalid-feedback">
+                            Please select a .txt file.
+                        </div>
+                        <small class="form-text text-muted">Only .txt files are supported. The file will be processed and added to the searchable database.</small>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i> <strong>Note:</strong> After uploading, the document will be automatically processed:
+                        <ul class="mb-0 mt-2">
+                            <li>Text will be chunked into searchable segments</li>
+                            <li>Embeddings will be generated</li>
+                            <li>Document will be added to the vector database</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-upload"></i> Upload Document
+                        </button>
+                        <a href="{{ url_for('curator_dashboard') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
